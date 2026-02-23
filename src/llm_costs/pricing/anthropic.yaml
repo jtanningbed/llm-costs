@@ -2,11 +2,36 @@
 # Source: docs/costs/anthropic.md
 # All prices in USD per million tokens
 
-version: "2025-01"
+version: "2026-02"
 currency: "USD"
 unit: "per_million_tokens"
 
 models:
+  # Claude 4.6 series (Feb 2026)
+  claude-opus-4-6:
+    aliases: ["claude-opus-4.6"]
+    input: 5.0
+    output: 25.0
+    cache_read: 0.50
+    cache_creation: 6.25
+    batch_discount: 0.5
+    long_context:
+      threshold: 200000
+      input_multiplier: 2.0
+      output_multiplier: 1.5
+
+  claude-sonnet-4-6:
+    aliases: ["claude-sonnet-4.6"]
+    input: 3.0
+    output: 15.0
+    cache_read: 0.30
+    cache_creation: 3.75
+    batch_discount: 0.5
+    long_context:
+      threshold: 200000
+      input_multiplier: 2.0
+      output_multiplier: 1.5
+
   # Claude 4.5 series
   claude-opus-4-5-20251101:
     aliases: ["claude-opus-4.5"]
@@ -34,8 +59,20 @@ models:
     cache_creation: 18.75
     batch_discount: 0.5
 
-  claude-sonnet-4-5-20250514:
+  claude-sonnet-4-5-20250929:
     aliases: ["claude-sonnet-4.5"]
+    input: 3.0
+    output: 15.0
+    cache_read: 0.30
+    cache_creation: 3.75
+    batch_discount: 0.5
+    long_context:
+      threshold: 200000
+      input_multiplier: 2.0
+      output_multiplier: 1.5
+
+  claude-sonnet-4-5-20250514:
+    aliases: []
     input: 3.0
     output: 15.0
     cache_read: 0.30

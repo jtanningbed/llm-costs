@@ -1,6 +1,6 @@
 [project]
 name = "llm-costs"
-version = "0.1.0"
+version = "0.1.3"
 description = "LLM cost calculator for major providers"
 authors = [
   { name="jason", email="jtan92@gmail.com" },
