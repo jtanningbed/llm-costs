@@ -2,11 +2,52 @@
 # Source: docs/costs/anthropic.md
 # All prices in USD per million tokens
 
-version: "2026-04"
+version: "2026-08"
 currency: "USD"
 unit: "per_million_tokens"
 
 models:
+  # Claude 5 family (Aug 2026)
+  # Dateless pinned ids per the Anthropic 4.6+ convention; 1M context at standard
+  # pricing, so no long_context premium block (unlike the 4.x entries below).
+  claude-opus-5:
+    aliases: []
+    input: 5.0
+    output: 25.0
+    cache_read: 0.50
+    cache_creation: 6.25
+    batch_discount: 0.5
+
+  claude-sonnet-5:
+    aliases: []
+    input: 2.0
+    output: 10.0
+    cache_read: 0.20
+    cache_creation: 2.50
+    batch_discount: 0.5
+
+  claude-fable-5:
+    aliases: []
+    input: 10.0
+    output: 50.0
+    cache_read: 1.0
+    cache_creation: 12.50
+    batch_discount: 0.5
+
+  # Claude 4.8 series (Jun 2026)
+  # Dateless pinned snapshot per Anthropic 4.6+ versioning convention.
+  claude-opus-4-8:
+    aliases: ["claude-opus-4.8"]
+    input: 5.0
+    output: 25.0
+    cache_read: 0.50
+    cache_creation: 6.25
+    batch_discount: 0.5
+    long_context:
+      threshold: 200000
+      input_multiplier: 2.0
+      output_multiplier: 1.5
+
   # Claude 4.7 series (Apr 2026)
   # Note: New tokenizer produces up to 35% more tokens for same input
   claude-opus-4-7-20260416:

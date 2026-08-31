@@ -2,11 +2,35 @@
 # Source: docs/costs/openai.md
 # All prices in USD per million tokens
 
-version: "2026-04"
+version: "2026-08"
 currency: "USD"
 unit: "per_million_tokens"
 
 models:
+  # GPT-5.6 series (Aug 2026) — three tiers: Sol (flagship) / Terra (mid) /
+  # Luna (small). No undifferentiated gpt-5.6. Sol is on promo (~4/20 through
+  # ~Nov 2026; list ~5/30) — revisit when the promo ends.
+  gpt-5.6-sol:
+    aliases: []
+    input: 4.0
+    output: 20.0
+    cache_read: 0.40
+    batch_discount: 0.5
+
+  gpt-5.6-terra:
+    aliases: []
+    input: 2.0
+    output: 12.0
+    cache_read: 0.20
+    batch_discount: 0.5
+
+  gpt-5.6-luna:
+    aliases: []
+    input: 0.20
+    output: 1.20
+    cache_read: 0.02
+    batch_discount: 0.5
+
   # GPT-5.5 series (Apr 2026)
   gpt-5.5-2026-04-23:
     aliases: ["gpt-5.5", "gpt-5.5-chat-latest"]
@@ -28,9 +52,43 @@ models:
       input_multiplier: 2.0
       output_multiplier: 1.5
 
+  # GPT-5.4 series (Mar 2026)
+  gpt-5.4-2026-03-05:
+    aliases: ["gpt-5.4", "gpt-5.4-chat-latest"]
+    input: 2.50
+    output: 15.0
+    cache_read: 0.25
+    batch_discount: 0.5
+
+  gpt-5.4-mini-2026-03-17:
+    aliases: ["gpt-5.4-mini"]
+    input: 0.75
+    output: 4.50
+    cache_read: 0.075
+    batch_discount: 0.5
+
+  gpt-5.4-nano-2026-03-17:
+    aliases: ["gpt-5.4-nano"]
+    input: 0.20
+    output: 1.25
+    cache_read: 0.02
+    batch_discount: 0.5
+
+  gpt-5.4-pro-2026-03-05:
+    aliases: ["gpt-5.4-pro"]
+    input: 30.0
+    output: 180.0
+
   # GPT-5 series (keys are API model IDs, aliases are friendly names)
   gpt-5.2-2025-12-11:
     aliases: ["gpt-5.2", "gpt-5.2-chat-latest"]
+    input: 1.75
+    output: 14.0
+    cache_read: 0.175
+
+  # GPT-5.3 series (only the codex variant is published on the rate card)
+  gpt-5.3-codex:
+    aliases: []
     input: 1.75
     output: 14.0
     cache_read: 0.175
