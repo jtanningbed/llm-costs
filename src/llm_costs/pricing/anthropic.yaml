@@ -2,11 +2,39 @@
 # Source: docs/costs/anthropic.md
 # All prices in USD per million tokens
 
-version: "2026-08"
+version: "2026-09"
 currency: "USD"
 unit: "per_million_tokens"
 
 models:
+  # Claude 5.5 / 5.1 family (Sep 2026)
+  # Opus 5.5 replaces Opus 5 as the current flagship, and is cheaper ($4/$20 vs $5/$25).
+  # Fable 5.1 holds the $10/$50 Fable tier but drops cache-read to $0.25 (was $1.00 on
+  # Fable 5). Mythos 5.1 (Project Glasswing, access-gated) is NOT on the public pricing
+  # page: base rates are from the claude-api reference and its cache rates are unpublished,
+  # so they are intentionally omitted here rather than guessed.
+  claude-opus-5-5:
+    aliases: ["claude-opus-5.5"]
+    input: 4.0
+    output: 20.0
+    cache_read: 0.20
+    cache_creation: 5.0
+    batch_discount: 0.5
+
+  claude-fable-5-1:
+    aliases: ["claude-fable-5.1"]
+    input: 10.0
+    output: 50.0
+    cache_read: 0.25
+    cache_creation: 12.50
+    batch_discount: 0.5
+
+  claude-mythos-5-1:
+    aliases: ["claude-mythos-5.1"]
+    input: 10.0
+    output: 50.0
+    batch_discount: 0.5
+
   # Claude 5 family (Aug 2026)
   # Dateless pinned ids per the Anthropic 4.6+ convention; 1M context at standard
   # pricing, so no long_context premium block (unlike the 4.x entries below).
